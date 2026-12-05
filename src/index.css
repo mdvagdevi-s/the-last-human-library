@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-void: #04100C;
+  --color-emerald-deep: #071A14;
+  --color-emerald-sanctuary: #0B261C;
+  --color-emerald-moss: #133B2C;
+  --color-bronze-black: #1B150E;
+  --color-bronze-dark: #2C2117;
+  --color-gold-aged: #C89D48;
+  --color-gold-bright: #E2BE74;
+  --color-amber-muted: #D98C36;
+  --color-parchment: #EADCC3;
+  --color-parchment-muted: #CBB999;
+  --color-warm-white: #F7F1E5;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-monument: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #04100C;
+    color: #F7F1E5;
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #04100C;
+    overflow-x: clip;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.parchment-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(7, 26, 20, 0.86) 0%,
+    rgba(18, 22, 17, 0.82) 55%,
+    rgba(27, 21, 14, 0.88) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.vault-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 35%,
+    rgba(4, 16, 12, 0.45) 75%,
+    rgba(2, 9, 6, 0.88) 100%
+  );
+}
+
+@keyframes scrollCueFloat {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-cue {
+  animation: scrollCueFloat 2.6s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbars for inspection modals */
+.archive-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.archive-scroll::-webkit-scrollbar-track {
+  background: rgba(7, 26, 20, 0.5);
+}
+.archive-scroll::-webkit-scrollbar-thumb {
+  background: rgba(200, 157, 72, 0.35);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-cue {
+    animation: none !important;
+  }
+}
