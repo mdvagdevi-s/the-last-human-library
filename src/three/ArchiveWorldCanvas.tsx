@@ -35,36 +35,41 @@ interface ArchiveWorldCanvasProps {
 const LoadingCurtain: React.FC<{ ready: boolean }> = ({ ready }) => {
   const { active, progress, total } = useProgress();
 
-  if (ready && !active && (total === 0 || progress >= 100)) {
-    return null;
-  }
+  const loadingComplete =
+    ready && !active && (total === 0 || progress >= 100);
 
-  const pct =
+  if (loadingComplete) return null;
+
+  const percentage =
     total === 0 && ready ? 100 : Math.max(18, Math.round(progress));
 
   return (
     <div
       role="status"
       aria-live="polite"
-      className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-[#04100C] px-6 text-center pointer-events-none transition-opacity duration-700"
+      className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-[#04100C] px-6 text-center pointer-events-none"
     >
-      <span className="font-mono text-[11px] uppercase tracking-[0.34em] text-[#C89D48]">
+      <span className="font-mono text-[10px] uppercase tracking-[0.34em] text-[#C89D48]">
         Entering the Vault
       </span>
 
-      <h2 className="font-monument text-2xl sm:text-4xl tracking-[0.14em] text-[#F7F1E5]">
+      <h2 className="font-monument text-xl sm:text-4xl tracking-[0.12em] text-[#F7F1E5]">
         THE LAST HUMAN LIBRARY
       </h2>
 
-      <div className="w-56 h-px bg-[#1B3A2E] overflow-hidden">
+      <div className="h-px w-56 overflow-hidden bg-[#1B3A2E]">
         <div
           className="h-full bg-gradient-to-r from-[#8A6826] via-[#E2BE74] to-[#8A6826] transition-all duration-300"
-          style={{ width: `${pct}%` }}
+          style={{ width: `${percentage}%` }}
         />
       </div>
 
-      <p className="font-display italic text-sm text-[#CBB999]/80">
+      <p className="font-display text-sm italic text-[#CBB999]/80">
         “When everything is forgotten, we remember.”
+      </p>
+
+      <p className="font-mono text-[9px] tracking-widest text-[#CBB999]/50">
+        {percentage}%
       </p>
     </div>
   );
@@ -84,13 +89,15 @@ export const ArchiveWorldCanvas: React.FC<ArchiveWorldCanvasProps> = ({
 }) => {
   const [canvasReady, setCanvasReady] = useState(false);
 
-  // Detect touch-first and small-screen devices.
+  // Detect mobile devices.
   const isMobile =
     typeof window !== 'undefined' &&
-    (window.matchMedia('(pointer: coarse)').matches ||
-      window.innerWidth < 768);
+    (
+      window.innerWidth < 768 ||
+      window.matchMedia('(pointer: coarse)').matches
+    );
 
-  // Read available device capabilities where supported.
+  // Detect hardware capabilities.
   const hardwareConcurrency =
     typeof navigator !== 'undefined'
       ? navigator.hardwareConcurrency || 8
@@ -101,18 +108,31 @@ export const ArchiveWorldCanvas: React.FC<ArchiveWorldCanvasProps> = ({
       ? (navigator as Navigator & { deviceMemory?: number }).deviceMemory
       : undefined;
 
-  // Use a conservative quality setting for weaker devices.
   const isLowPowerDevice =
     hardwareConcurrency <= 4 ||
     (deviceMemory !== undefined && deviceMemory <= 4);
 
   const isLowQuality = isMobile || isLowPowerDevice;
 
+  // Rendering quality.
+ const pixelRatio: number | [number, number] = isMobile
+  ? 0.75
+  : isLowPowerDevice
+    ? 1
+    : [1, 1.35];
+
+  // Particle count.
+  const particleCount = isMobile
+    ? 80
+    : isLowPowerDevice
+      ? 180
+      : 1000;
+
   return (
-    <div className="relative w-full h-full bg-[#04100C]">
+    <div className="relative h-full w-full overflow-hidden bg-[#04100C]">
       <Canvas
         shadows={!isLowQuality}
-        dpr={isLowQuality ? 1 : [1, 1.35]}
+        dpr={pixelRatio}
         camera={{
           fov: 44,
           near: 0.1,
@@ -121,29 +141,38 @@ export const ArchiveWorldCanvas: React.FC<ArchiveWorldCanvasProps> = ({
         }}
         gl={{
           antialias: !isLowQuality,
-          powerPreference: 'high-performance',
+          powerPreference: isLowQuality ? 'low-power' : 'high-performance',
+          alpha: false,
+          stencil: false,
+          depth: true,
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: 1.05,
         }}
         onCreated={({ gl }) => {
           gl.shadowMap.enabled = !isLowQuality;
-          gl.shadowMap.type = THREE.PCFSoftShadowMap;
 
-          window.requestAnimationFrame(() => {
+          if (!isLowQuality) {
+            gl.shadowMap.type = THREE.PCFSoftShadowMap;
+          }
+
+          requestAnimationFrame(() => {
             setCanvasReady(true);
           });
 
           onReady?.();
         }}
-        onPointerMissed={() => {
-          onHoverCollection(null);
-        }}
+        onPointerMissed={() => onHoverCollection(null)}
       >
         <color attach="background" args={['#04100C']} />
         <fogExp2 attach="fog" args={['#051610', 0.021]} />
 
-        {/* Atmospheric emerald and warm amber lighting */}
+        {/* Main lighting */}
         <hemisphereLight args={['#1d5943', '#15100b', 0.52]} />
+
+        <ambientLight
+          intensity={isLowQuality ? 0.65 : 0.25}
+          color="#d5c3a1"
+        />
 
         <directionalLight
           position={[14, 24, 18]}
@@ -156,16 +185,18 @@ export const ArchiveWorldCanvas: React.FC<ArchiveWorldCanvasProps> = ({
         />
 
         <Suspense fallback={null}>
-          {/* Metallic bronze and gold environment reflections */}
-          <Environment
-            preset="night"
-            environmentIntensity={0.35}
-          />
+          {/* Desktop environment reflections */}
+          {!isLowQuality && (
+            <Environment
+              preset="night"
+              environmentIntensity={0.35}
+            />
+          )}
 
-          <AtmosphericEnvironment
-            count={isLowQuality ? 350 : 1000}
-          />
+          {/* Atmospheric effects */}
+          <AtmosphericEnvironment count={particleCount} />
 
+          {/* Explorer */}
           <HumanExplorer
             scrollProgressRef={scrollProgressRef}
             selectedCollection={selectedCollection}
@@ -173,15 +204,19 @@ export const ArchiveWorldCanvas: React.FC<ArchiveWorldCanvasProps> = ({
             onAnimStateChange={onExplorerAnimChange}
           />
 
+          {/* Scene 01 */}
           <Scene01SurvivorAndFall />
 
+          {/* Scene 03 */}
           <Scene03DiscoveryBook />
 
+          {/* Scenes 04 and 06 */}
           <Scene04MissionAnd06Archive
             selectedRelicId={selectedRelic?.id ?? null}
             onSelectRelic={onSelectRelic}
           />
 
+          {/* Scene 05 */}
           <Scene05SixCollections
             hoveredCollection={hoveredCollection}
             selectedCollection={selectedCollection}
@@ -189,11 +224,13 @@ export const ArchiveWorldCanvas: React.FC<ArchiveWorldCanvasProps> = ({
             onSelectCollection={onSelectCollection}
           />
 
+          {/* Scenes 07 and 08 */}
           <Scene07WallAnd08Vault
             activeFacetIndex={activeWallFacet}
           />
         </Suspense>
 
+        {/* Cinematic camera movement */}
         <CinematicCameraRig
           scrollProgressRef={scrollProgressRef}
           selectedCollection={selectedCollection}

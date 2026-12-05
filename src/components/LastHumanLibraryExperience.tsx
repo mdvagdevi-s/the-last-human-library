@@ -87,10 +87,18 @@ export const LastHumanLibraryExperience: React.FC = () => {
       return;
     }
 
+    // Use a more direct touch response on phones while keeping
+    // the smoother, slower wheel experience on desktop.
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+
     const lenis = new Lenis({
-      duration: 1.25,
+      duration: isTouchDevice ? 0.65 : 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
+      smoothWheel: !isTouchDevice,
+      syncTouch: isTouchDevice,
+      syncTouchLerp: 0.12,
+      touchInertiaExponent: 1.5,
+      touchMultiplier: 1.1,
     });
     lenisRef.current = lenis;
 
@@ -113,7 +121,8 @@ export const LastHumanLibraryExperience: React.FC = () => {
           start: 'top top',
           end: `+=${SCROLL_DISTANCE}`,
           pin: stageRef.current,
-          scrub: 1.05,
+          // Less camera lag on touch screens; preserve desktop timing.
+          scrub: isTouchDevice ? 0.25 : 1.05,
           anticipatePin: 1,
           onUpdate: (self) => {
             const p = self.progress;
@@ -313,7 +322,25 @@ export const LastHumanLibraryExperience: React.FC = () => {
 
       {/* Pinned Full-Viewport 3D Sanctuary Stage */}
       <div ref={stageRef} className="relative w-full h-screen overflow-hidden">
-        <Suspense fallback={<div className="w-full h-full bg-[#04100C]" />}>
+        <Suspense
+  fallback={
+    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#04100C] px-6 text-center">
+      <div className="h-10 w-10 rounded-full border-2 border-[#C89D48]/25 border-t-[#C89D48] animate-spin" />
+
+      <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.35em] text-[#C89D48]">
+        THE LAST HUMAN LIBRARY
+      </p>
+
+      <h2 className="mt-3 font-display text-xl italic text-[#EADCC3]">
+        Awakening the archive...
+      </h2>
+
+      <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#CBB999]/65">
+        Preparing the preserved memories of humanity.
+      </p>
+    </div>
+  }
+>
           <ArchiveWorldCanvas
             scrollProgressRef={scrollProgressRef}
             hoveredCollection={hoveredCollection}
@@ -346,7 +373,7 @@ export const LastHumanLibraryExperience: React.FC = () => {
         {/* =================================================================
             SCENE-BY-SCENE CINEMATIC STORYTELLING OVERLAYS
             ================================================================= */}
-        <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between pt-20 pb-7 px-5 sm:px-10">
+        <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between gap-3 pt-[5.5rem] pb-3 px-3 sm:gap-0 sm:pt-20 sm:pb-7 sm:px-10">
           <AnimatePresence mode="wait">
             {/* SCENE 01 — THE LAST SURVIVOR */}
             {activeScene === 0 && (
