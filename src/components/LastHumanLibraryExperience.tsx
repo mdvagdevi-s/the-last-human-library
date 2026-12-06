@@ -53,6 +53,7 @@ export const LastHumanLibraryExperience: React.FC = () => {
   const [selectedCollection, setSelectedCollection] = useState<CollectionId | null>(null);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [activeWallFacet, setActiveWallFacet] = useState(0);
+  const [facetAutoCycle, setFacetAutoCycle] = useState(true);
   const [explorerAnim, setExplorerAnim] = useState<ExplorerAnimState>('Idle');
   const [hasWebGL] = useState(() => checkWebGLAvailable());
   const [force3D, setForce3D] = useState(() => {
@@ -156,14 +157,14 @@ export const LastHumanLibraryExperience: React.FC = () => {
     };
   }, [showFallback]);
 
-  // Cycle Scene 06 Knowledge Wall eras gently when user is in Scene 06
+  // Cycle Scene 06 Knowledge Wall eras gently until the visitor chooses one manually
   useEffect(() => {
-    if (activeScene !== 5) return;
+    if (activeScene !== 5 || !facetAutoCycle) return;
     const timer = window.setInterval(() => {
       setActiveWallFacet((prev) => (prev + 1) % KNOWLEDGE_WALL_FACETS.length);
-    }, 3800);
+    }, 4200);
     return () => window.clearInterval(timer);
-  }, [activeScene]);
+  }, [activeScene, facetAutoCycle]);
 
   const jumpToScene = useCallback(
     (sceneIdx: number) => {
@@ -255,6 +256,9 @@ export const LastHumanLibraryExperience: React.FC = () => {
             <p className="font-display italic text-2xl text-[#EADCC3]">
               “Before humanity disappears, its knowledge must survive.”
             </p>
+            <p className="text-sm text-[#CBB999]/90 max-w-2xl leading-relaxed">
+              A silent sanctuary safeguarding humanity’s remaining knowledge—literature, science, history, art, music, and cultural traditions.
+            </p>
           </section>
 
           <section id="scene-02" className="space-y-4 border-b border-[#C89D48]/20 pb-14">
@@ -336,7 +340,8 @@ export const LastHumanLibraryExperience: React.FC = () => {
                 <div key={facet.id} className="rounded border border-[#C89D48]/25 bg-[#071A14] p-4">
                   <div className="font-mono text-[10px] tracking-[0.2em] text-[#E2BE74]">{facet.eraLabel}</div>
                   <div className="mt-1 font-display text-lg text-[#F7F1E5]">{facet.title}</div>
-                  <p className="mt-1 text-xs text-[#EADCC3]/80 leading-relaxed">{facet.detail}</p>
+                  <div className="mt-0.5 text-xs italic text-[#E2BE74]/85">{facet.subtitle}</div>
+                  <p className="mt-1.5 text-xs text-[#EADCC3]/80 leading-relaxed">{facet.detail}</p>
                 </div>
               ))}
             </div>
@@ -349,9 +354,28 @@ export const LastHumanLibraryExperience: React.FC = () => {
             <h2 className="font-monument text-3xl sm:text-5xl">
               THE FUTURE MAY FORGET. WE NEVER WILL.
             </h2>
+            <p className="text-base text-[#EADCC3]/90 max-w-2xl leading-relaxed">
+              Humanity may fade, but what humanity has learned, created and remembered deserves to live on.
+            </p>
             <p className="font-display italic text-xl text-[#E2BE74]">
               “When everything is forgotten, we remember.”
             </p>
+            <div className="pt-2 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => jumpToScene(4)}
+                className="rounded-sm bg-[#C89D48] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-[#04100C] font-semibold cursor-pointer"
+              >
+                Explore the Collections
+              </button>
+              <button
+                type="button"
+                onClick={() => jumpToScene(0)}
+                className="rounded-sm border border-[#C89D48]/60 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-[#F7F1E5] cursor-pointer"
+              >
+                Revisit from Beginning
+              </button>
+            </div>
           </section>
         </main>
         <CollectionInspectorModal
@@ -449,8 +473,8 @@ export const LastHumanLibraryExperience: React.FC = () => {
                 <p className="mt-2.5 sm:mt-4 font-display italic text-lg sm:text-2xl text-[#EADCC3] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
                   “Before humanity disappears, its knowledge must survive.”
                 </p>
-                <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-[#CBB999]/90 max-w-md leading-relaxed">
-                  Hidden away from a forgotten world, an independent sanctuary guards everything that defines human civilization.
+                <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-[#CBB999]/95 max-w-lg leading-relaxed">
+                  A silent sanctuary safeguarding humanity’s remaining knowledge—literature, science, history, art, music, and cultural traditions.
                 </p>
 
                 <div className="mt-4 sm:mt-7 flex flex-wrap items-center gap-4 sm:gap-5 pointer-events-auto">
@@ -459,7 +483,7 @@ export const LastHumanLibraryExperience: React.FC = () => {
                     onClick={() => jumpToScene(1)}
                     className="group inline-flex min-h-11 items-center gap-3 rounded-sm border border-[#C89D48]/70 bg-[#071A14]/80 px-5 py-3 font-mono text-xs uppercase tracking-[0.22em] text-[#F7F1E5] hover:bg-[#C89D48] hover:text-[#04100C] transition-all duration-300 backdrop-blur-md cursor-pointer"
                   >
-                    <span>ENTER THE ARCHIVE</span>
+                    <span>ENTER THE LIBRARY</span>
                     <ArrowDown className="w-3.5 h-3.5 animate-scroll-cue" />
                   </button>
                   <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#C89D48]/80">
@@ -595,43 +619,68 @@ export const LastHumanLibraryExperience: React.FC = () => {
                       05 · The Six Collections
                     </span>
                     <h2 className="mt-1 font-monument text-lg sm:text-2xl tracking-[0.08em] text-[#F7F1E5]">
-                      Living Vaults of Civilization
+                      Six Exhibitions of Civilization
                     </h2>
                     <p className="mt-1 text-[11px] sm:text-xs leading-relaxed text-[#EADCC3]/85">
-                      Select any collection below or tap its 3D chamber sculpture to inspect preserved artifacts.
+                      Choose any collection below or tap its 3D sanctuary sculpture to enter the exhibition and inspect preserved artifacts.
                     </p>
                   </div>
                 )}
 
                 {/* Accessible Orbital Dock mirroring the 6 3D objects */}
                 {!selectedCollection && (
-                  <div className="mt-auto mb-2 sm:mb-6 pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5">
-                    {SIX_COLLECTIONS.map((col) => {
-                      const hovered = hoveredCollection === col.id;
+                  <div className="mt-auto mb-2 sm:mb-5 flex flex-col items-center gap-2.5">
+                    {hoveredCollection && (() => {
+                      const hoveredSpec = SIX_COLLECTIONS.find((c) => c.id === hoveredCollection);
+                      if (!hoveredSpec) return null;
                       return (
-                        <button
-                          key={col.id}
-                          type="button"
-                          onMouseEnter={() => setHoveredCollection(col.id)}
-                          onMouseLeave={() => setHoveredCollection(null)}
-                          onFocus={() => setHoveredCollection(col.id)}
-                          onBlur={() => setHoveredCollection(null)}
-                          onClick={() => setSelectedCollection(col.id)}
-                          className={`group min-h-10 rounded-full border px-3 py-1.5 sm:px-3.5 transition-all backdrop-blur-md cursor-pointer flex items-center gap-1.5 sm:gap-2 ${
-                            hovered
-                              ? 'border-[#E2BE74] bg-[#133B2C]/85 text-[#F7F1E5] scale-105 shadow-[0_0_20px_rgba(226,190,116,0.28)]'
-                              : 'border-[#C89D48]/35 bg-[#04100C]/78 text-[#EADCC3]/85 hover:border-[#C89D48]'
-                          }`}
-                        >
-                          <span className="font-mono text-[10px] text-[#C89D48]">
-                            {col.number}
+                        <div className="hidden sm:block max-w-xl rounded border border-[#C89D48]/35 bg-[#04100C]/85 px-4 py-2 text-center backdrop-blur-md">
+                          <span
+                            className="font-mono text-[10px] uppercase tracking-[0.22em]"
+                            style={{ color: hoveredSpec.accentColor }}
+                          >
+                            {hoveredSpec.number} · {hoveredSpec.title}
                           </span>
-                          <span className="font-display text-xs sm:text-sm tracking-wide">
-                            {col.title}
-                          </span>
-                        </button>
+                          <p className="mt-0.5 text-xs text-[#EADCC3]/90">
+                            {hoveredSpec.shortDesc}
+                          </p>
+                        </div>
                       );
-                    })}
+                    })()}
+
+                    <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5">
+                      {SIX_COLLECTIONS.map((col) => {
+                        const hovered = hoveredCollection === col.id;
+                        return (
+                          <button
+                            key={col.id}
+                            type="button"
+                            onMouseEnter={() => setHoveredCollection(col.id)}
+                            onMouseLeave={() => setHoveredCollection(null)}
+                            onFocus={() => setHoveredCollection(col.id)}
+                            onBlur={() => setHoveredCollection(null)}
+                            onClick={() => setSelectedCollection(col.id)}
+                            className={`group min-h-10 rounded-full border px-3 py-1.5 sm:px-3.5 transition-all backdrop-blur-md cursor-pointer flex items-center gap-2 ${
+                              hovered
+                                ? 'border-[#E2BE74] bg-[#133B2C]/85 text-[#F7F1E5] scale-[1.03]'
+                                : 'border-[#C89D48]/35 bg-[#04100C]/80 text-[#EADCC3]/85 hover:border-[#C89D48]'
+                            }`}
+                          >
+                            <span
+                              className="h-1.5 w-1.5 rounded-full shrink-0"
+                              style={{ backgroundColor: col.accentColor }}
+                              aria-hidden="true"
+                            />
+                            <span className="font-mono text-[10px] text-[#C89D48]">
+                              {col.number}
+                            </span>
+                            <span className="font-display text-xs sm:text-sm tracking-wide">
+                              {col.title}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
               </motion.div>
@@ -660,6 +709,15 @@ export const LastHumanLibraryExperience: React.FC = () => {
 
                   {/* Visual Transitions across 6 Human Eras/Disciplines */}
                   <div className="mt-3.5 sm:mt-5 pointer-events-auto">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#CBB999]/75">
+                        Explore the Knowledge Wall
+                      </span>
+                      <span className="font-mono text-[10px] text-[#C89D48]">
+                        0{activeWallFacet + 1} / 0{KNOWLEDGE_WALL_FACETS.length}
+                      </span>
+                    </div>
+
                     <div className="flex flex-wrap gap-1.5">
                       {KNOWLEDGE_WALL_FACETS.map((facet, idx) => {
                         const active = idx === activeWallFacet;
@@ -667,7 +725,11 @@ export const LastHumanLibraryExperience: React.FC = () => {
                           <button
                             key={facet.id}
                             type="button"
-                            onClick={() => setActiveWallFacet(idx)}
+                            aria-pressed={active}
+                            onClick={() => {
+                              setFacetAutoCycle(false);
+                              setActiveWallFacet(idx);
+                            }}
                             className={`min-h-8 rounded px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer ${
                               active
                                 ? 'bg-[#C89D48] text-[#04100C] font-medium'
@@ -687,6 +749,9 @@ export const LastHumanLibraryExperience: React.FC = () => {
                         </div>
                         <div className="mt-0.5 sm:mt-1 font-display text-lg sm:text-xl text-[#F7F1E5]">
                           {KNOWLEDGE_WALL_FACETS[activeWallFacet].title}
+                        </div>
+                        <div className="mt-0.5 font-display italic text-xs sm:text-sm text-[#E2BE74]/90">
+                          {KNOWLEDGE_WALL_FACETS[activeWallFacet].subtitle}
                         </div>
                         <p className="mt-1 text-xs sm:text-sm text-[#EADCC3]/85 leading-relaxed">
                           {KNOWLEDGE_WALL_FACETS[activeWallFacet].detail}
@@ -711,7 +776,7 @@ export const LastHumanLibraryExperience: React.FC = () => {
                 transition={{ duration: 0.7 }}
                 className="my-auto mx-auto text-center max-w-xl lg:max-w-2xl"
               >
-                <div className="rounded-lg border border-[#C89D48]/40 bg-[#04100C]/76 px-5 py-6 sm:px-9 sm:py-9 backdrop-blur-md shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
+                <div className="rounded-lg border border-[#C89D48]/40 bg-[#04100C]/78 px-5 py-6 sm:px-9 sm:py-9 backdrop-blur-md shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
                   <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.32em] text-[#C89D48]">
                     07 · The Final Vault
                   </span>
@@ -721,8 +786,8 @@ export const LastHumanLibraryExperience: React.FC = () => {
                   <p className="mt-1 sm:mt-1.5 font-monument text-xl sm:text-3xl lg:text-4xl tracking-[0.14em] text-[#E2BE74]">
                     “WE NEVER WILL.”
                   </p>
-                  <p className="mt-3 sm:mt-4 text-xs sm:text-base leading-relaxed text-[#EADCC3]/90">
-                    Humanity’s knowledge deserves to survive. Help us protect the stories, discoveries and traditions that define who we are.
+                  <p className="mt-3 sm:mt-4 font-display italic text-base sm:text-xl leading-relaxed text-[#EADCC3]/95">
+                    Humanity may fade, but what humanity has learned, created and remembered deserves to live on.
                   </p>
 
                   {/* Two Functional Call-to-Action Buttons */}
@@ -737,10 +802,10 @@ export const LastHumanLibraryExperience: React.FC = () => {
                     </button>
                     <button
                       type="button"
-                      onClick={() => jumpToScene(3)}
+                      onClick={() => jumpToScene(0)}
                       className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-[#C89D48]/65 bg-[#071A14]/80 px-5 py-3 font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#F7F1E5] hover:border-[#E2BE74] hover:bg-[#133B2C]/70 transition-colors cursor-pointer"
                     >
-                      <span>DISCOVER OUR MISSION</span>
+                      <span>REVISIT THE JOURNEY</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>

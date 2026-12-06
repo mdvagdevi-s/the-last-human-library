@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { SceneChapter } from '../data/storyData';
+import { SCENE_CHAPTERS, SceneChapter } from '../data/storyData';
 
 interface VaultNavbarProps {
   activeSceneIndex: number;
@@ -156,6 +156,37 @@ export const VaultNavbar: React.FC<VaultNavbarProps> = ({
                 </button>
               );
             })}
+
+            <div className="mt-2 pt-2.5 border-t border-[#C89D48]/20">
+              <div className="px-3 pb-1.5 font-mono text-[9px] uppercase tracking-[0.24em] text-[#C89D48]/75">
+                Chapters (01–07)
+              </div>
+              <div className="grid grid-cols-1 gap-0.5 max-h-48 overflow-y-auto archive-scroll">
+                {SCENE_CHAPTERS.map((ch) => {
+                  const isCurrent = ch.index === activeSceneIndex;
+                  return (
+                    <button
+                      key={ch.id}
+                      type="button"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        onJumpToScene(ch.index);
+                      }}
+                      className={`w-full min-h-10 flex items-center gap-2.5 px-3 py-1.5 rounded text-left text-xs transition-colors cursor-pointer ${
+                        isCurrent
+                          ? 'bg-[#C89D48]/15 text-[#E2BE74]'
+                          : 'text-[#CBB999] hover:bg-[#C89D48]/10'
+                      }`}
+                    >
+                      <span className="font-mono text-[10px] text-[#C89D48]/75">
+                        {ch.numeral}
+                      </span>
+                      <span className="font-display text-sm">{ch.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </nav>
         </>
       )}

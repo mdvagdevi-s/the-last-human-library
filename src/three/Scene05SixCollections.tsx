@@ -687,7 +687,7 @@ const CollectionSculptureNode: React.FC<CollectionNodeProps> = ({
     >
       {/* Invisible hit area for collection selection */}
       <mesh visible={false}>
-        <sphereGeometry args={[1.65, 12, 12]} />
+        <sphereGeometry args={[1.9, 12, 12]} />
         <meshBasicMaterial />
       </mesh>
 

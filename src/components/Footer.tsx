@@ -120,7 +120,7 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Column 1: 7-Scene Journey Navigation */}
           <nav aria-label="Footer Story Navigation" className="lg:col-span-5">
             <h3 className="mb-5 font-mono text-[10px] uppercase tracking-[0.28em] text-[#C89D48]">
-              Navigation
+              EXPLORE
             </h3>
             <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-x-6">
               {SCENE_CHAPTERS.map((chapter) => (
@@ -145,7 +145,7 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Column 2: Six Preserved Collections */}
           <div className="lg:col-span-4">
             <h3 className="mb-5 font-mono text-[10px] uppercase tracking-[0.28em] text-[#C89D48]">
-              Collections
+              THE COLLECTIONS
             </h3>
             <ul className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-x-6">
               {SIX_COLLECTIONS.map((col) => (
@@ -174,7 +174,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="rounded-md border border-[#C89D48]/25 bg-[#071A14]/75 p-5 sm:p-6">
               <div className="border-b border-[#C89D48]/20 pb-4">
                 <p className="font-mono text-[9px] uppercase tracking-[0.26em] text-[#C89D48]/80">
-                  Team Identity
+                  TEAM
                 </p>
                 <p className="mt-1.5 font-monument text-lg tracking-[0.2em] text-[#F7F1E5]">
                   UXIGNITE
@@ -183,7 +183,7 @@ export const Footer: React.FC<FooterProps> = ({
 
               <div className="pt-4">
                 <p className="font-mono text-[9px] uppercase tracking-[0.26em] text-[#C89D48]/80">
-                  Participants
+                  PARTICIPANTS
                 </p>
                 <ul className="mt-2.5 space-y-2">
                   <li className="font-display text-lg tracking-wider text-[#EADCC3]">
