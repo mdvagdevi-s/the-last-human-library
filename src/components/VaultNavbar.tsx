@@ -23,7 +23,7 @@ export const VaultNavbar: React.FC<VaultNavbarProps> = ({
   }> = [
     { label: 'Our Mission', sceneIndex: 3 },
     { label: 'Collections', sceneIndex: 4 },
-    { label: 'Archive', sceneIndex: 5 },
+    { label: 'Why Knowledge Matters', sceneIndex: 5 },
     { label: 'About', action: onOpenAbout },
   ];
 
@@ -67,7 +67,7 @@ export const VaultNavbar: React.FC<VaultNavbarProps> = ({
             </span>
 
             <span className="flex flex-col min-w-0">
-              <span className="font-monument text-[10px] xs:text-xs sm:text-sm tracking-[0.12em] sm:tracking-[0.22em] text-[#F7F1E5] group-hover:text-[#E2BE74] transition-colors whitespace-nowrap">
+              <span className="font-monument text-[10px] sm:text-xs lg:text-sm tracking-[0.12em] sm:tracking-[0.18em] lg:tracking-[0.22em] text-[#F7F1E5] group-hover:text-[#E2BE74] transition-colors truncate">
                 THE LAST HUMAN LIBRARY
               </span>
               <span className="hidden sm:block font-mono text-[9px] uppercase tracking-[0.28em] text-[#C89D48]/75">
@@ -78,7 +78,7 @@ export const VaultNavbar: React.FC<VaultNavbarProps> = ({
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-8"
+            className="hidden md:flex items-center gap-5 lg:gap-8 shrink-0"
           >
             {navItems.map((item) => {
               const active =
@@ -90,7 +90,7 @@ export const VaultNavbar: React.FC<VaultNavbarProps> = ({
                   key={item.label}
                   type="button"
                   onClick={() => handleSelect(item)}
-                  className={`text-xs uppercase tracking-[0.2em] py-2 transition-colors border-b cursor-pointer ${
+                  className={`text-xs uppercase tracking-[0.16em] lg:tracking-[0.2em] py-2 whitespace-nowrap transition-colors border-b cursor-pointer ${
                     active
                       ? 'text-[#E2BE74] border-[#C89D48]'
                       : 'text-[#EADCC3]/80 border-transparent hover:text-[#F7F1E5] hover:border-[#C89D48]/40'

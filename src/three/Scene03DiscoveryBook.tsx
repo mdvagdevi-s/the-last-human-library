@@ -3,6 +3,13 @@ import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { getAntiqueParchmentTexture, getBlackenedBronzePBR } from './EmeraldMaterials';
 
+const IS_MOBILE =
+  typeof window !== 'undefined' &&
+  (
+    window.innerWidth < 768 ||
+    window.matchMedia('(pointer: coarse)').matches
+  );
+
 /**
  * Scene 03 — The Discovery of the Library (z ≈ -38 to -74)
  * Primary Hero Experience:
@@ -34,19 +41,21 @@ export const Scene03DiscoveryBook: React.FC = () => {
 
   // Lifting floating pages rising off the Giant Book wings into the golden sky
   const soaringPages = useMemo(
-    () =>
-      Array.from({ length: 24 }, (_, i) => {
+    () => {
+      const count = IS_MOBILE ? 12 : 24;
+      return Array.from({ length: count }, (_, i) => {
         const side = i % 2 === 0 ? -1 : 1;
         const spread = 1.4 + (i % 6) * 0.95;
         return {
           x: side * spread,
           y: 1.5 + (i % 5) * 0.85,
-          z: -45.5 - i * 0.85,
+          z: -45.5 - i * (IS_MOBILE ? 1.65 : 0.85),
           rx: -0.25 + (i % 3) * 0.18,
           rz: side * (0.28 + (i % 4) * 0.12),
           phase: i * 0.7,
         };
-      }),
+      });
+    },
     []
   );
 
@@ -210,7 +219,9 @@ export const Scene03DiscoveryBook: React.FC = () => {
           <torusGeometry args={[0.68, 0.015, 8, 40]} />
           <meshStandardMaterial color="#f2c46c" emissive="#e2a44d" emissiveIntensity={1.2} />
         </mesh>
-        <pointLight intensity={3.8} distance={7} color="#f5c66e" />
+        {!IS_MOBILE && (
+          <pointLight intensity={3.8} distance={7} color="#f5c66e" />
+        )}
       </group>
     </group>
   );

@@ -59,7 +59,7 @@ export const AtmosphericEnvironment: React.FC<DustConfig> = ({
 
       const x = (r1 - 0.5) * 42;
       const y = 0.25 + r2 * 16.5;
-      const z = 20 - r3 * 265;
+      const z = 20 - r3 * 225;
 
       positions[i * 3] = x;
       positions[i * 3 + 1] = y;
@@ -89,7 +89,7 @@ export const AtmosphericEnvironment: React.FC<DustConfig> = ({
     };
   }, [particleCount]);
 
-  // Eight original golden light shafts.
+  // Seven golden light shafts aligned with the seven scenes.
   const shafts = useMemo(
     () => [
       {
@@ -128,21 +128,14 @@ export const AtmosphericEnvironment: React.FC<DustConfig> = ({
         opacity: 0.075,
       },
       {
-        pos: [0, 16, -165] as [number, number, number],
-        rot: [0, 0, 0] as [number, number, number],
-        radius: 9.5,
-        height: 32,
-        opacity: 0.09,
-      },
-      {
-        pos: [0, 13, -199] as [number, number, number],
+        pos: [0, 13, -157] as [number, number, number],
         rot: [-0.08, 0, 0] as [number, number, number],
         radius: 6.5,
         height: 26,
         opacity: 0.085,
       },
       {
-        pos: [0, 13, -227] as [number, number, number],
+        pos: [0, 13, -185] as [number, number, number],
         rot: [0.1, 0, 0] as [number, number, number],
         radius: 8.2,
         height: 28,
@@ -193,10 +186,10 @@ export const AtmosphericEnvironment: React.FC<DustConfig> = ({
       {/* Continuous Emerald-Obsidian Sanctuary Floor */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, -0.02, -112]}
+        position={[0, -0.02, -90]}
         receiveShadow
       >
-        <planeGeometry args={[90, 290]} />
+        <planeGeometry args={[90, 250]} />
 
         <meshStandardMaterial
           map={floorPBR.map}
@@ -211,9 +204,9 @@ export const AtmosphericEnvironment: React.FC<DustConfig> = ({
       {/* Aged-Gold Floor Meridian */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, -0.005, -112]}
+        position={[0, -0.005, -90]}
       >
-        <planeGeometry args={[0.14, 260]} />
+        <planeGeometry args={[0.14, 216]} />
 
         <meshStandardMaterial
           color="#c89d48"
@@ -224,7 +217,7 @@ export const AtmosphericEnvironment: React.FC<DustConfig> = ({
         />
       </mesh>
 
-      {/* Eight Volumetric Amber-Gold Light Shafts */}
+      {/* Seven Volumetric Amber-Gold Light Shafts */}
       {shafts.map((shaft, index) => (
         <mesh
           key={index}

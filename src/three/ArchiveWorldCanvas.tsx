@@ -5,7 +5,6 @@ import { Canvas } from '@react-three/fiber';
 import { Environment, useProgress } from '@react-three/drei';
 
 import {
-  ArchiveRelic,
   CollectionId,
   ExplorerAnimState,
 } from '../data/storyData';
@@ -23,11 +22,9 @@ interface ArchiveWorldCanvasProps {
   scrollProgressRef: React.MutableRefObject<number>;
   hoveredCollection: CollectionId | null;
   selectedCollection: CollectionId | null;
-  selectedRelic: ArchiveRelic | null;
   activeWallFacet: number;
   onHoverCollection: (id: CollectionId | null) => void;
   onSelectCollection: (id: CollectionId) => void;
-  onSelectRelic: (relic: ArchiveRelic) => void;
   onExplorerAnimChange?: (state: ExplorerAnimState) => void;
   onReady?: () => void;
 }
@@ -79,23 +76,23 @@ export const ArchiveWorldCanvas: React.FC<ArchiveWorldCanvasProps> = ({
   scrollProgressRef,
   hoveredCollection,
   selectedCollection,
-  selectedRelic,
   activeWallFacet,
   onHoverCollection,
   onSelectCollection,
-  onSelectRelic,
   onExplorerAnimChange,
   onReady,
 }) => {
   const [canvasReady, setCanvasReady] = useState(false);
 
-  // Detect mobile devices.
-  const isMobile =
+  // Detect mobile and tablet tiers.
+  const isNarrowScreen =
+    typeof window !== 'undefined' && window.innerWidth < 768;
+
+  const isCoarsePointer =
     typeof window !== 'undefined' &&
-    (
-      window.innerWidth < 768 ||
-      window.matchMedia('(pointer: coarse)').matches
-    );
+    window.matchMedia('(pointer: coarse)').matches;
+
+  const isMobile = isNarrowScreen || isCoarsePointer;
 
   // Detect hardware capabilities.
   const hardwareConcurrency =
@@ -114,18 +111,18 @@ export const ArchiveWorldCanvas: React.FC<ArchiveWorldCanvasProps> = ({
 
   const isLowQuality = isMobile || isLowPowerDevice;
 
-  // Rendering quality.
- const pixelRatio: number | [number, number] = isMobile
-  ? 0.75
-  : isLowPowerDevice
-    ? 1
-    : [1, 1.35];
+  // Rendering quality: keep phones lightweight, tablets balanced, desktop crisp.
+  const pixelRatio: number | [number, number] = isNarrowScreen
+    ? 0.85
+    : isMobile || isLowPowerDevice
+      ? 1
+      : [1, 1.35];
 
   // Particle count.
-  const particleCount = isMobile
+  const particleCount = isNarrowScreen
     ? 80
-    : isLowPowerDevice
-      ? 180
+    : isMobile || isLowPowerDevice
+      ? 200
       : 1000;
 
   return (
@@ -210,11 +207,8 @@ export const ArchiveWorldCanvas: React.FC<ArchiveWorldCanvasProps> = ({
           {/* Scene 03 */}
           <Scene03DiscoveryBook />
 
-          {/* Scenes 04 and 06 */}
-          <Scene04MissionAnd06Archive
-            selectedRelicId={selectedRelic?.id ?? null}
-            onSelectRelic={onSelectRelic}
-          />
+          {/* Scene 04 */}
+          <Scene04MissionAnd06Archive />
 
           {/* Scene 05 */}
           <Scene05SixCollections
@@ -224,7 +218,7 @@ export const ArchiveWorldCanvas: React.FC<ArchiveWorldCanvasProps> = ({
             onSelectCollection={onSelectCollection}
           />
 
-          {/* Scenes 07 and 08 */}
+          {/* Scenes 06 and 07 */}
           <Scene07WallAnd08Vault
             activeFacetIndex={activeWallFacet}
           />
@@ -234,7 +228,6 @@ export const ArchiveWorldCanvas: React.FC<ArchiveWorldCanvasProps> = ({
         <CinematicCameraRig
           scrollProgressRef={scrollProgressRef}
           selectedCollection={selectedCollection}
-          selectedRelic={selectedRelic}
         />
       </Canvas>
 

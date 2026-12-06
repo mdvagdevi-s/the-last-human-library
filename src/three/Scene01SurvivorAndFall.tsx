@@ -7,6 +7,13 @@ import {
   getGlowingSymbolTexture,
 } from './EmeraldMaterials';
 
+const IS_MOBILE =
+  typeof window !== 'undefined' &&
+  (
+    window.innerWidth < 768 ||
+    window.matchMedia('(pointer: coarse)').matches
+  );
+
 /**
  * Scene 01 — The Last Survivor (z ≈ 0)
  * Enormous sculpted human silhouette whose hollow interior holds a multi-tiered
@@ -95,15 +102,17 @@ export const Scene01SurvivorAndFall: React.FC = () => {
   );
 
   const tornPages = useMemo(
-    () =>
-      Array.from({ length: 34 }, (_, i) => ({
+    () => {
+      const count = IS_MOBILE ? 16 : 34;
+      return Array.from({ length: count }, (_, i) => ({
         x: Math.sin(i * 4.3) * 7.5,
         y: 1.0 + ((i * 1.7) % 6.2),
-        z: -11.5 - i * 0.72,
+        z: -11.5 - i * (IS_MOBILE ? 1.45 : 0.72),
         rx: (i % 5) * 0.4,
         ry: (i % 7) * 0.6,
         speed: 0.35 + (i % 4) * 0.14,
-      })),
+      }));
+    },
     []
   );
 
@@ -242,7 +251,9 @@ export const Scene01SurvivorAndFall: React.FC = () => {
             <planeGeometry args={[0.25, 0.33]} />
             <meshStandardMaterial map={pageTex1} emissive="#e5b762" emissiveIntensity={0.55} side={THREE.DoubleSide} />
           </mesh>
-          <pointLight intensity={2.2} distance={4.5} color="#f2c46c" />
+          {!IS_MOBILE && (
+            <pointLight intensity={2.2} distance={4.5} color="#f2c46c" />
+          )}
         </group>
       </group>
 

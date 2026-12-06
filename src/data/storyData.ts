@@ -44,7 +44,7 @@ export interface SceneChapter {
   index: number;
   numeral: string;
   label: string;
-  navAnchor: 'survivor' | 'fall' | 'discovery' | 'mission' | 'collections' | 'archive' | 'why' | 'vault';
+  navAnchor: 'survivor' | 'fall' | 'discovery' | 'mission' | 'collections' | 'why' | 'vault';
   progressStart: number;
   progressCenter: number;
   progressEnd: number;
@@ -54,17 +54,6 @@ export interface MissionPrinciple {
   number: string;
   title: string;
   description: string;
-}
-
-export interface ArchiveRelic {
-  id: string;
-  code: string;
-  title: string;
-  collection: string;
-  era: string;
-  position: [number, number, number];
-  summary: string;
-  inscription: string;
 }
 
 export interface KnowledgeWallFacet {
@@ -84,8 +73,8 @@ export const SCENE_CHAPTERS: SceneChapter[] = [
     label: 'The Last Survivor',
     navAnchor: 'survivor',
     progressStart: 0.0,
-    progressCenter: 0.04,
-    progressEnd: 0.125,
+    progressCenter: 0.045,
+    progressEnd: 0.14,
   },
   {
     id: 'scene-02',
@@ -93,9 +82,9 @@ export const SCENE_CHAPTERS: SceneChapter[] = [
     numeral: '02',
     label: 'The Fall of Knowledge',
     navAnchor: 'fall',
-    progressStart: 0.125,
-    progressCenter: 0.185,
-    progressEnd: 0.245,
+    progressStart: 0.14,
+    progressCenter: 0.21,
+    progressEnd: 0.28,
   },
   {
     id: 'scene-03',
@@ -103,9 +92,9 @@ export const SCENE_CHAPTERS: SceneChapter[] = [
     numeral: '03',
     label: 'Discovery of the Library',
     navAnchor: 'discovery',
-    progressStart: 0.245,
-    progressCenter: 0.32,
-    progressEnd: 0.395,
+    progressStart: 0.28,
+    progressCenter: 0.35,
+    progressEnd: 0.44,
   },
   {
     id: 'scene-04',
@@ -113,9 +102,9 @@ export const SCENE_CHAPTERS: SceneChapter[] = [
     numeral: '04',
     label: 'Our Mission',
     navAnchor: 'mission',
-    progressStart: 0.395,
-    progressCenter: 0.455,
-    progressEnd: 0.515,
+    progressStart: 0.44,
+    progressCenter: 0.52,
+    progressEnd: 0.59,
   },
   {
     id: 'scene-05',
@@ -123,38 +112,28 @@ export const SCENE_CHAPTERS: SceneChapter[] = [
     numeral: '05',
     label: 'The Six Collections',
     navAnchor: 'collections',
-    progressStart: 0.515,
-    progressCenter: 0.595,
-    progressEnd: 0.68,
+    progressStart: 0.59,
+    progressCenter: 0.68,
+    progressEnd: 0.76,
   },
   {
     id: 'scene-06',
     index: 5,
     numeral: '06',
-    label: 'Inside the Archive',
-    navAnchor: 'archive',
-    progressStart: 0.68,
-    progressCenter: 0.745,
-    progressEnd: 0.81,
+    label: 'Why Knowledge Matters',
+    navAnchor: 'why',
+    progressStart: 0.76,
+    progressCenter: 0.84,
+    progressEnd: 0.9,
   },
   {
     id: 'scene-07',
     index: 6,
     numeral: '07',
-    label: 'Why Knowledge Matters',
-    navAnchor: 'why',
-    progressStart: 0.81,
-    progressCenter: 0.865,
-    progressEnd: 0.915,
-  },
-  {
-    id: 'scene-08',
-    index: 7,
-    numeral: '08',
     label: 'The Final Vault',
     navAnchor: 'vault',
-    progressStart: 0.915,
-    progressCenter: 0.97,
+    progressStart: 0.9,
+    progressCenter: 0.975,
     progressEnd: 1.0,
   },
 ];
@@ -459,45 +438,6 @@ export const SIX_COLLECTIONS: CollectionSpec[] = [
           '“Every culture differs in its prayers, yet almost all begin welcome by breaking bread and pouring warm water.”',
       },
     ],
-  },
-];
-
-export const ARCHIVE_RELICS: ArchiveRelic[] = [
-  {
-    id: 'relic-codex',
-    code: 'VAULT-01 · ROTUNDA BRIDGE',
-    title: 'The Polyglot Concordance',
-    collection: 'History & Languages',
-    era: '214 Languages Indexed',
-    position: [-4.6, 1.35, -162.0],
-    summary:
-      'A suspended bronze-bound lexicon aligning 214 ancient and endangered human scripts side by side on etched gold-leaf plates.',
-    inscription:
-      '“No human tongue was ever small enough to be discarded. In these pages, every voice still answers another.”',
-  },
-  {
-    id: 'relic-astrolabe',
-    code: 'VAULT-02 · CENTRAL SPIRE',
-    title: 'The Vault Horizon Orrery',
-    collection: 'Science & Astronomy',
-    era: 'Reconciled 390 BCE – Present',
-    position: [0.0, 2.2, -169.5],
-    summary:
-      'The glowing mechanical heart of the underground archive—tracking planetary orbits alongside human navigation charts.',
-    inscription:
-      '“We looked upward from deserts, islands, and observatories, and discovered we shared one sky.”',
-  },
-  {
-    id: 'relic-loom',
-    code: 'VAULT-03 · EAST GALLERY',
-    title: 'The Amber Resonance Cylinder',
-    collection: 'Music & Cultural Traditions',
-    era: '18,400 Acoustic Recordings',
-    position: [4.6, 1.35, -162.0],
-    summary:
-      'A crystalline acoustic archive storing folk melodies, choral harmonies, spoken poetry, and blacksmith hammer rhythms.',
-    inscription:
-      '“Sound vanishes the instant it is sung—unless someone builds a sanctuary quiet enough to hold the echo.”',
   },
 ];
 

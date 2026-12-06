@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react';
 import {
-  ArchiveRelic,
   CollectionId,
   CollectionSpec,
   SIX_COLLECTIONS,
@@ -50,14 +49,14 @@ export const CollectionInspectorModal: React.FC<CollectionInspectorModalProps> =
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-40 pointer-events-none flex items-end lg:items-center justify-end p-4 sm:p-8"
+        className="fixed inset-0 z-40 pointer-events-none flex items-end lg:items-center justify-end p-3 sm:p-6 lg:p-8"
       >
         <motion.aside
           initial={{ x: 40, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: 40, opacity: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-auto w-full max-w-lg max-h-[84vh] overflow-y-auto archive-scroll rounded-lg border border-[#C89D48]/45 parchment-glass p-6 sm:p-7 shadow-[0_24px_80px_rgba(0,0,0,0.75)]"
+          className="pointer-events-auto w-full max-w-lg max-h-[82dvh] overflow-y-auto archive-scroll rounded-lg border border-[#C89D48]/45 parchment-glass p-4 sm:p-7 shadow-[0_24px_80px_rgba(0,0,0,0.75)]"
         >
           {/* Header & Return Interaction */}
           <div className="flex items-start justify-between gap-4 border-b border-[#C89D48]/25 pb-4">
@@ -73,7 +72,7 @@ export const CollectionInspectorModal: React.FC<CollectionInspectorModalProps> =
               type="button"
               onClick={() => onSelectCollection(null)}
               aria-label="Return to Collections"
-              className="inline-flex items-center gap-1.5 rounded border border-[#C89D48]/40 bg-[#04100C]/65 px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-[#EADCC3] hover:border-[#E2BE74] hover:text-[#F7F1E5] transition-colors cursor-pointer"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded border border-[#C89D48]/40 bg-[#04100C]/65 px-3 py-2 text-[11px] font-mono uppercase tracking-wider text-[#EADCC3] hover:border-[#E2BE74] hover:text-[#F7F1E5] transition-colors cursor-pointer shrink-0"
             >
               <X className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Return</span>
@@ -154,7 +153,7 @@ export const CollectionInspectorModal: React.FC<CollectionInspectorModalProps> =
               <button
                 type="button"
                 onClick={() => onSelectCollection(prevCol.id)}
-                className="inline-flex items-center gap-1 rounded border border-[#C89D48]/35 px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-[#EADCC3] hover:border-[#E2BE74] cursor-pointer"
+                className="inline-flex min-h-10 items-center gap-1 rounded border border-[#C89D48]/35 px-3 py-2 text-[11px] font-mono uppercase tracking-wider text-[#EADCC3] hover:border-[#E2BE74] cursor-pointer"
                 aria-label={`Previous collection: ${prevCol.title}`}
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
@@ -163,7 +162,7 @@ export const CollectionInspectorModal: React.FC<CollectionInspectorModalProps> =
               <button
                 type="button"
                 onClick={() => onSelectCollection(nextCol.id)}
-                className="inline-flex items-center gap-1 rounded border border-[#C89D48]/35 px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-[#EADCC3] hover:border-[#E2BE74] cursor-pointer"
+                className="inline-flex min-h-10 items-center gap-1 rounded border border-[#C89D48]/35 px-3 py-2 text-[11px] font-mono uppercase tracking-wider text-[#EADCC3] hover:border-[#E2BE74] cursor-pointer"
                 aria-label={`Next collection: ${nextCol.title}`}
               >
                 <span>{nextCol.number}</span>
@@ -174,77 +173,5 @@ export const CollectionInspectorModal: React.FC<CollectionInspectorModalProps> =
         </motion.aside>
       </motion.div>
     </AnimatePresence>
-  );
-};
-
-interface RelicInspectorModalProps {
-  relic: ArchiveRelic | null;
-  onClose: () => void;
-}
-
-export const RelicInspectorModal: React.FC<RelicInspectorModalProps> = ({
-  relic,
-  onClose,
-}) => {
-  useEffect(() => {
-    if (!relic) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [relic, onClose]);
-
-  if (!relic) return null;
-
-  return (
-    <div className="fixed inset-0 z-40 pointer-events-none flex items-end sm:items-center justify-end p-4 sm:p-8">
-      <motion.div
-        initial={{ y: 24, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: 24, opacity: 0 }}
-        className="pointer-events-auto w-full max-w-md rounded-lg border border-[#C89D48]/50 parchment-glass p-6 shadow-2xl"
-      >
-        <div className="flex items-start justify-between gap-3 border-b border-[#C89D48]/25 pb-3">
-          <div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#C89D48]">
-              {relic.code}
-            </span>
-            <h3 className="mt-1 font-display text-2xl font-semibold text-[#F7F1E5]">
-              {relic.title}
-            </h3>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close relic inspection"
-            className="rounded border border-[#C89D48]/40 p-1.5 text-[#EADCC3] hover:text-[#F7F1E5] cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        <div className="mt-3 flex items-center justify-between text-xs font-mono text-[#E2BE74]">
-          <span>{relic.collection}</span>
-          <span>{relic.era}</span>
-        </div>
-
-        <p className="mt-3 text-sm leading-relaxed text-[#EADCC3]/90">
-          {relic.summary}
-        </p>
-
-        <blockquote className="mt-4 border-l-2 border-[#C89D48] pl-3.5 font-display italic text-lg text-[#F7F1E5]">
-          {relic.inscription}
-        </blockquote>
-
-        <button
-          type="button"
-          onClick={onClose}
-          className="mt-5 w-full rounded border border-[#C89D48]/45 bg-[#04100C]/70 py-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#E2BE74] hover:bg-[#133B2C]/60 transition-colors cursor-pointer"
-        >
-          Return to Archive Chamber
-        </button>
-      </motion.div>
-    </div>
   );
 };

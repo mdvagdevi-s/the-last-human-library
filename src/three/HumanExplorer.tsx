@@ -32,39 +32,43 @@ const IS_MOBILE =
     window.matchMedia('(pointer: coarse)').matches
   );
 
-// Original eight-scene explorer choreography.
+// Seven-scene explorer choreography synchronized with SCENE_CHAPTERS and CinematicCameraRig.
 const WAYPOINTS: ExplorerWaypoint[] = [
+  // Scene 01: The Last Survivor (0.00 - 0.14)
   { t: 0.0, pos: new THREE.Vector3(0, 0, 8.2), yaw: Math.PI, anim: 'Idle' },
   { t: 0.06, pos: new THREE.Vector3(0, 0, 8.0), yaw: Math.PI * 0.92, anim: 'Looking' },
-  { t: 0.105, pos: new THREE.Vector3(0.35, 0, 7.3), yaw: Math.PI * 1.08, anim: 'Reaching' },
+  { t: 0.115, pos: new THREE.Vector3(0.35, 0, 7.3), yaw: Math.PI * 1.08, anim: 'Reaching' },
 
-  { t: 0.14, pos: new THREE.Vector3(0.15, 0, -10.5), yaw: Math.PI, anim: 'Walking' },
-  { t: 0.19, pos: new THREE.Vector3(-0.2, 0, -23.5), yaw: Math.PI * 0.85, anim: 'Looking' },
-  { t: 0.235, pos: new THREE.Vector3(0, 0, -34.0), yaw: Math.PI, anim: 'Walking' },
+  // Scene 02: The Fall of Knowledge (0.14 - 0.28)
+  { t: 0.16, pos: new THREE.Vector3(0.15, 0, -10.5), yaw: Math.PI, anim: 'Walking' },
+  { t: 0.215, pos: new THREE.Vector3(-0.2, 0, -23.5), yaw: Math.PI * 0.85, anim: 'Looking' },
+  { t: 0.27, pos: new THREE.Vector3(0, 0, -34.0), yaw: Math.PI, anim: 'Walking' },
 
-  { t: 0.275, pos: new THREE.Vector3(0, 0.25, -45.5), yaw: Math.PI, anim: 'Walking' },
-  { t: 0.315, pos: new THREE.Vector3(0, 0.72, -55.0), yaw: Math.PI, anim: 'Walking' },
-  { t: 0.345, pos: new THREE.Vector3(-0.25, 0.88, -59.5), yaw: Math.PI * 1.25, anim: 'Discovery' },
-  { t: 0.37, pos: new THREE.Vector3(-0.35, 0.90, -61.0), yaw: Math.PI * 1.32, anim: 'Reaching' },
-  { t: 0.395, pos: new THREE.Vector3(0, 0.52, -68.5), yaw: Math.PI, anim: 'Walking' },
+  // Scene 03: Discovery of the Library (0.28 - 0.44)
+  { t: 0.315, pos: new THREE.Vector3(0, 0.25, -45.5), yaw: Math.PI, anim: 'Walking' },
+  { t: 0.36, pos: new THREE.Vector3(0, 0.72, -55.0), yaw: Math.PI, anim: 'Walking' },
+  { t: 0.39, pos: new THREE.Vector3(-0.25, 0.88, -59.5), yaw: Math.PI * 1.25, anim: 'Discovery' },
+  { t: 0.415, pos: new THREE.Vector3(-0.35, 0.90, -61.0), yaw: Math.PI * 1.32, anim: 'Reaching' },
+  { t: 0.44, pos: new THREE.Vector3(0, 0.52, -68.5), yaw: Math.PI, anim: 'Walking' },
 
-  { t: 0.43, pos: new THREE.Vector3(0, 0, -83.0), yaw: Math.PI, anim: 'Walking' },
-  { t: 0.47, pos: new THREE.Vector3(0, 0, -90.5), yaw: Math.PI * 0.95, anim: 'Discovery' },
-  { t: 0.51, pos: new THREE.Vector3(0, 0, -102.0), yaw: Math.PI, anim: 'Walking' },
+  // Scene 04: Our Mission (0.44 - 0.59)
+  { t: 0.48, pos: new THREE.Vector3(0, 0, -83.0), yaw: Math.PI, anim: 'Walking' },
+  { t: 0.525, pos: new THREE.Vector3(0, 0, -90.5), yaw: Math.PI * 0.95, anim: 'Discovery' },
+  { t: 0.58, pos: new THREE.Vector3(0, 0, -102.0), yaw: Math.PI, anim: 'Walking' },
 
-  { t: 0.545, pos: new THREE.Vector3(0, 0, -118.5), yaw: Math.PI, anim: 'Walking' },
-  { t: 0.595, pos: new THREE.Vector3(0, 0, -120.5), yaw: Math.PI, anim: 'Looking' },
-  { t: 0.655, pos: new THREE.Vector3(0, 0, -123.5), yaw: Math.PI, anim: 'Discovery' },
+  // Scene 05: The Six Collections (0.59 - 0.76)
+  { t: 0.625, pos: new THREE.Vector3(0, 0, -118.5), yaw: Math.PI, anim: 'Walking' },
+  { t: 0.68, pos: new THREE.Vector3(0, 0, -120.5), yaw: Math.PI, anim: 'Looking' },
+  { t: 0.735, pos: new THREE.Vector3(0, 0, -123.5), yaw: Math.PI, anim: 'Discovery' },
 
-  { t: 0.70, pos: new THREE.Vector3(0, 0.6, -153.5), yaw: Math.PI, anim: 'Walking' },
-  { t: 0.745, pos: new THREE.Vector3(0.3, 0.6, -163.0), yaw: Math.PI * 0.88, anim: 'Walking' },
-  { t: 0.785, pos: new THREE.Vector3(0, 0.6, -172.5), yaw: Math.PI * 1.1, anim: 'Looking' },
+  // Scene 06: Why Knowledge Matters (0.76 - 0.90)
+  { t: 0.795, pos: new THREE.Vector3(0, 0, -151.0), yaw: Math.PI, anim: 'Standing' },
+  { t: 0.845, pos: new THREE.Vector3(0, 0, -153.5), yaw: Math.PI, anim: 'Discovery' },
 
-  { t: 0.835, pos: new THREE.Vector3(0, 0, -193.0), yaw: Math.PI, anim: 'Standing' },
-  { t: 0.885, pos: new THREE.Vector3(0, 0, -195.5), yaw: Math.PI, anim: 'Discovery' },
-
-  { t: 0.935, pos: new THREE.Vector3(0, 0, -218.5), yaw: Math.PI, anim: 'Walking' },
-  { t: 1.0, pos: new THREE.Vector3(0, 0, -224.0), yaw: Math.PI, anim: 'Standing' },
+  // Scene 07: The Final Vault (0.90 - 1.00)
+  { t: 0.905, pos: new THREE.Vector3(0, 0, -165.0), yaw: Math.PI, anim: 'Walking' },
+  { t: 0.945, pos: new THREE.Vector3(0, 0, -176.5), yaw: Math.PI, anim: 'Walking' },
+  { t: 1.0, pos: new THREE.Vector3(0, 0, -182.0), yaw: Math.PI, anim: 'Standing' },
 ];
 
 export const HumanExplorer: React.FC<HumanExplorerProps> = ({
@@ -232,7 +236,7 @@ export const HumanExplorer: React.FC<HumanExplorerProps> = ({
     if (
       scrollVelocityRef.current > 0.028 &&
       t > 0.09 &&
-      t < 0.96 &&
+      t < 0.95 &&
       !selectedCollection
     ) {
       desiredAnim = 'Walking';
@@ -244,8 +248,8 @@ export const HumanExplorer: React.FC<HumanExplorerProps> = ({
 
     if (
       activeCollectionId &&
-      t > 0.48 &&
-      t < 0.72
+      t > 0.54 &&
+      t < 0.78
     ) {
       const collection = collectionMap.get(activeCollectionId);
 

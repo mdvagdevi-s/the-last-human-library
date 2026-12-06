@@ -11,12 +11,20 @@ interface Scene07And08Props {
   activeFacetIndex: number;
 }
 
+const IS_MOBILE =
+  typeof window !== 'undefined' &&
+  (
+    window.innerWidth < 768 ||
+    window.matchMedia('(pointer: coarse)').matches
+  );
+
 /**
- * Scene 07 — Why Knowledge Matters (z ≈ -188 to -206)
+ * Scene 06 — Why Knowledge Matters (z ≈ -146 to -165)
  * Explorer stands before a colossal curved glowing archive wall displaying
- * radiant parchment & etched bronze tablets cycling across eras of civilization.
+ * radiant parchment & etched bronze tablets cycling across eras of civilization,
+ * parted at the center to reveal the distant golden Final Vault.
  *
- * Scene 08 — The Final Message / Central Vault Doorway (z ≈ -212 to -236)
+ * Scene 07 — The Final Vault / Central Vault Doorway (z ≈ -170 to -194)
  * Explorer stands silhouetted before an enormous illuminated sanctuary vault doorway.
  */
 export const Scene07WallAnd08Vault: React.FC<Scene07And08Props> = ({
@@ -36,15 +44,17 @@ export const Scene07WallAnd08Vault: React.FC<Scene07And08Props> = ({
   const vaultPortalGlow = useRef<THREE.Mesh>(null);
 
   // 6 luminous vertical archival monolith panels arranged in a semi-circular wall
+  // with a central ceremonial portal gap so the explorer & camera pass cleanly into the Final Vault
   const wallPanels = useMemo(() => {
     const arr = [];
     for (let i = 0; i < 6; i++) {
-      const angle = ((i - 2.5) / 5) * 1.12;
+      const sideGap = i < 3 ? -0.14 : 0.14;
+      const angle = ((i - 2.5) / 5) * 1.12 + sideGap;
       const rad = 11.5;
       arr.push({
         index: i,
         x: Math.sin(angle) * rad,
-        z: -206.0 + (1 - Math.cos(angle)) * rad,
+        z: -164.0 + (1 - Math.cos(angle)) * rad,
         rotY: -angle,
       });
     }
@@ -64,17 +74,35 @@ export const Scene07WallAnd08Vault: React.FC<Scene07And08Props> = ({
   return (
     <group>
       {/* ===================================================================
-          SCENE 07 — GIGANTIC GLOWING ARCHIVE WALL
+          SCENE 06 — GIGANTIC GLOWING KNOWLEDGE WALL
           =================================================================== */}
       <group>
-        {/* Curved Blackened Bronze Backing Wall */}
-        <mesh position={[0, 5.2, -206.5]} rotation={[0, Math.PI, 0]}>
-          <cylinderGeometry args={[12.8, 12.8, 10.8, 40, 1, true, -0.78, 1.56]} />
+        {/* Left & Right Curved Blackened Bronze Backing Wings (parted at center portal) */}
+        <mesh position={[0, 5.2, -152.2]} rotation={[0, Math.PI, 0]}>
+          <cylinderGeometry args={[12.8, 12.8, 10.8, 24, 1, true, -0.84, 0.58]} />
           <meshStandardMaterial
             color="#0b1f17"
             metalness={0.55}
             roughness={0.5}
             side={THREE.DoubleSide}
+          />
+        </mesh>
+        <mesh position={[0, 5.2, -152.2]} rotation={[0, Math.PI, 0]}>
+          <cylinderGeometry args={[12.8, 12.8, 10.8, 24, 1, true, 0.26, 0.58]} />
+          <meshStandardMaterial
+            color="#0b1f17"
+            metalness={0.55}
+            roughness={0.5}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+        {/* Monumental Bronze Overhead Arch Lintel bridging the Knowledge Wall portal */}
+        <mesh position={[0, 9.6, -163.9]}>
+          <boxGeometry args={[6.4, 0.65, 0.85]} />
+          <meshStandardMaterial
+            map={bronzePBR.map}
+            metalness={0.8}
+            roughness={0.34}
           />
         </mesh>
 
@@ -120,9 +148,9 @@ export const Scene07WallAnd08Vault: React.FC<Scene07And08Props> = ({
       </group>
 
       {/* ===================================================================
-          SCENE 08 — THE CENTRAL ARCHIVE VAULT DOORWAY
+          SCENE 07 — THE FINAL VAULT DOORWAY
           =================================================================== */}
-      <group position={[0, 0, -231.0]}>
+      <group position={[0, 0, -189.0]}>
         {/* Stepped Ceremonial Threshold Dais */}
         <mesh position={[0, 0.2, 4.0]} receiveShadow>
           <boxGeometry args={[14, 0.4, 12]} />
@@ -188,7 +216,9 @@ export const Scene07WallAnd08Vault: React.FC<Scene07And08Props> = ({
 
         {/* Powerful Warm Golden Vault Illumination */}
         <pointLight position={[0, 6.0, 2.8]} intensity={28} distance={42} decay={1.4} color="#f5c66e" />
-        <pointLight position={[0, 3.2, 8.5]} intensity={10} distance={24} decay={1.6} color="#e29e3b" />
+        {!IS_MOBILE && (
+          <pointLight position={[0, 3.2, 8.5]} intensity={10} distance={24} decay={1.6} color="#e29e3b" />
+        )}
       </group>
     </group>
   );
